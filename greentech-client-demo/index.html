@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GreenTech Technologies and Service — sustainable serving products, edible cups, biodegradable packaging, reusable accessories, and modern website solutions for businesses across India.">
+  <meta name="theme-color" content="#082d20">
+  <title>GreenTech Technologies & Service | Better Products. Greener Business.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="topbar-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Practical eco-serveware &amp; digital growth for modern businesses</span>
+      </div>
+      <div class="topbar-meta">
+        <a href="tel:+919771050501" class="topbar-link">📞 +91 97710 50501</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="mailto:shivamsharmakr04@gmail.com" class="topbar-link">✉️ shivamsharmakr04@gmail.com</a>
+        <span class="sep hide-sm" aria-hidden="true">·</span>
+        <span class="hide-sm">Dehradun, Uttarakhand · India</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="nav" id="navbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="GreenTech Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gtGrad" x1="6" y1="42" x2="42" y2="6" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#087b48"/>
+                <stop offset="1" stop-color="#a9e83f"/>
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="14" fill="url(#gtGrad)"/>
+            <path d="M27 14C20.5 14 15.5 18.8 15.5 24.5C15.5 30.2 20.5 34.5 26.8 34.5C31.8 34.5 35.4 31.6 36.2 26.8H26.5V23.2H39.8V25.2C39.8 33.1 34.3 38.4 26.7 38.4C18.2 38.4 11.4 32.3 11.4 24.5C11.4 16.7 18.2 10.6 26.8 10.6C30.4 10.6 33.6 11.7 36.1 13.7L33.4 16.7C31.6 15.1 29.5 14 27 14Z" fill="white"/>
+            <path d="M9 17.5C13.8 17.5 17.2 20.2 17.8 24.4C13.5 24.7 10.1 22.1 9 17.5Z" fill="#d9ff8a"/>
+            <rect x="34" y="8" width="4" height="4" rx="1" fill="#d9ff8a"/>
+            <rect x="39" y="13" width="3.5" height="3.5" rx="1" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>GreenTech</strong>
+          <small>TECHNOLOGIES &amp; SERVICE</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#products" data-nav="products">Products</a>
+        <a href="#showcase" data-nav="showcase">Edible Cups</a>
+        <a href="#impact" data-nav="impact">Impact Calc</a>
+        <a href="#web" data-nav="web">Website Design</a>
+        <a href="#faq" data-nav="faq">FAQ</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="basket-btn" id="openBasketBtn" aria-label="Open quote basket">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="basket-label">Quote Basket</span>
+          <span class="basket-count" id="basketCount">0</span>
+        </button>
+        <a class="btn btn-primary nav-quote-btn" href="#contact">Get a Quote <span aria-hidden="true">↗</span></a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="brand">
+        <span class="brand-text">
+          <strong>GreenTech</strong>
+          <small>INNOVATE · CONNECT · GROW</small>
+        </span>
+      </div>
+      <button type="button" class="icon-close" id="closeDrawerBtn" aria-label="Close navigation menu">✕</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#home">Home</a>
+      <a href="#products">Products &amp; Solutions</a>
+      <a href="#showcase">Edible Cups Gallery</a>
+      <a href="#impact">Eco-Impact Calculator</a>
+      <a href="#web">Website Design Studio</a>
+      <a href="#process">How Ordering Works</a>
+      <a href="#faq">Common Questions</a>
+      <a href="#contact">Send Gmail Enquiry</a>
+    </nav>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-lime full-w" id="drawerBasketBtn">View Quote Basket (<span id="drawerBasketCount">0</span>)</button>
+      <a class="btn btn-primary full-w" href="#contact" id="drawerQuoteLink">Request Quotation ↗</a>
+      <div class="drawer-contact-mini">
+        <a href="tel:+919771050501">📞 +91 97710 50501</a>
+        <a href="mailto:shivamsharmakr04@gmail.com">✉️ shivamsharmakr04@gmail.com</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="circuit-grid"></div>
+      </div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow reveal-hero">Greener choices for modern businesses</span>
+          <h1 class="reveal-hero">Better products.<br><span class="text-gradient">Greener business.</span></h1>
+          <p class="hero-lead reveal-hero">
+            Thoughtful edible &amp; biodegradable serving products, reusable drinkware accessories, and modern website solutions for cafés, restaurants, hotels, caterers, and retail brands across India.
+          </p>
+
+          <div class="actions reveal-hero">
+            <a class="btn btn-lime btn-lg" href="#products">
+              Explore 6 Solutions <span aria-hidden="true">↓</span>
+            </a>
+            <a class="btn btn-glass btn-lg" href="#impact">
+              Try Impact Calculator <span aria-hidden="true">⚡</span>
+            </a>
+            <a class="btn btn-outline-light btn-lg" href="#contact">
+              Message via Gmail <span aria-hidden="true">✉</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics reveal-hero">
+            <div class="metric-pill">
+              <strong data-count="6">6</strong>
+              <span>Business Solutions</span>
+            </div>
+            <div class="metric-pill">
+              <strong>4+</strong>
+              <span>Edible Cup Styles</span>
+            </div>
+            <div class="metric-pill">
+              <strong>Direct</strong>
+              <span>Gmail &amp; WhatsApp Desk</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Showcase Deck -->
+        <div class="hero-stage reveal-hero" id="heroStage">
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <div class="hero-orbit hero-orbit-2" aria-hidden="true"></div>
+
+          <div class="hero-card-3d" id="heroTiltCard">
+            <div class="hero-image-frame">
+              <img id="heroPreviewImg" src="assets/edible-cups-3.jpeg" alt="Edible Tea & Coffee Cups waffle texture trio">
+              <div class="hero-img-overlay">
+                <span class="live-chip" id="heroSlideTag">WAFFLE EDITION</span>
+                <button type="button" class="hero-zoom-btn" id="heroQuickViewBtn" aria-label="Inspect featured product">
+                  Quick Inspect ↗
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-slide-controls">
+              <div class="hero-slide-info">
+                <strong id="heroSlideTitle">Waffle Edible Cup Trio</strong>
+                <small id="heroSlideDesc">Crisp multi-size serving cups for espresso, chai &amp; tasting pours</small>
+              </div>
+              <div class="hero-thumbs" role="tablist" aria-label="Hero product showcase">
+                <button type="button" class="hero-thumb active" data-hero-slide="0" aria-label="Waffle Trio"><img src="assets/edible-cups-3.jpeg" alt=""></button>
+                <button type="button" class="hero-thumb" data-hero-slide="1" aria-label="Spiral Ribbed"><img src="assets/edible-cups-1.jpeg" alt=""></button>
+                <button type="button" class="hero-thumb" data-hero-slide="2" aria-label="Smooth Matte"><img src="assets/edible-cups-2.jpeg" alt=""></button>
+                <button type="button" class="hero-thumb" data-hero-slide="3" aria-label="Stackable Bulk"><img src="assets/stacked-cups.jpeg" alt=""></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-badge floating-top" aria-hidden="true">
+            <span class="float-ico">🌱</span>
+            <div>
+              <b>Eco-Forward</b>
+              <small>Practical alternatives</small>
+            </div>
+          </div>
+
+          <div class="floating-badge floating-bottom">
+            <span class="float-ico">📦</span>
+            <div>
+              <strong>Bulk &amp; Samples</strong>
+              <small>Custom quotes ready</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrolling Marquee Ticker -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>☕ Edible Tea &amp; Coffee Cups</span>
+          <span>❄️ Cold-Activated Aluminium Cups</span>
+          <span>🍽️ Biodegradable Serving Plates</span>
+          <span>🛍️ Biodegradable Packing Bags</span>
+          <span>🧊 Stainless Steel Reusable Ice Cubes</span>
+          <span>💻 Café &amp; Business Website Design</span>
+          <span>☕ Edible Tea &amp; Coffee Cups</span>
+          <span>❄️ Cold-Activated Aluminium Cups</span>
+          <span>🍽️ Biodegradable Serving Plates</span>
+          <span>🛍️ Biodegradable Packing Bags</span>
+          <span>🧊 Stainless Steel Reusable Ice Cubes</span>
+          <span>💻 Café &amp; Business Website Design</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Product Catalog -->
+    <section class="section" id="products">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Interactive Product Catalog</span>
+          <h2>Small changes. Better experiences.</h2>
+          <p>Filter by category, search any product, inspect full galleries in Quick View, or add items to your Quote Basket to send a consolidated enquiry straight to our Gmail.</p>
+        </div>
+
+        <!-- Catalog Controls: Filter Pills + Search -->
+        <div class="catalog-toolbar reveal">
+          <div class="filter-pills" role="tablist" aria-label="Filter products by category">
+            <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Solutions <span class="pill-n">6</span></button>
+            <button type="button" class="filter-pill" data-filter="edible" role="tab" aria-selected="false">Edible Serveware <span class="pill-n">1</span></button>
+            <button type="button" class="filter-pill" data-filter="packaging" role="tab" aria-selected="false">Eco Packaging <span class="pill-n">2</span></button>
+            <button type="button" class="filter-pill" data-filter="drinkware" role="tab" aria-selected="false">Reusable &amp; Drinkware <span class="pill-n">2</span></button>
+            <button type="button" class="filter-pill" data-filter="digital" role="tab" aria-selected="false">Digital &amp; Web <span class="pill-n">1</span></button>
+          </div>
+
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="productSearch" placeholder="Search cups, plates, bags, website..." aria-label="Search products">
+            <button type="button" class="search-clear" id="clearSearchBtn" hidden aria-label="Clear search">✕</button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Populated & enhanced via app.js + static accessible fallback structure -->
+        </div>
+
+        <div class="empty-state" id="emptyCatalog" hidden>
+          <p>No products matched your filter. Try clearing your search or switching back to <strong>All Solutions</strong>.</p>
+          <button type="button" class="btn btn-primary" id="resetCatalogBtn">Show All Products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Props Band -->
+    <section class="feature-band" id="why">
+      <div class="wrap feature-grid">
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">♻️</div>
+          <div>
+            <h3>Thoughtful alternatives</h3>
+            <p>Explore practical product options designed to help reduce everyday reliance on conventional single-use items.</p>
+          </div>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">📦</div>
+          <div>
+            <h3>Samples &amp; bulk supply</h3>
+            <p>Discuss trial sample kits, minimum order quantities, sizing, custom prints, and delivery timelines tailored to your outlet.</p>
+          </div>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-icon" aria-hidden="true">🤝</div>
+          <div>
+            <h3>Direct proprietor support</h3>
+            <p>Connect directly with founder Shivam Kumar via Gmail or WhatsApp for clear specs, quotations, and website demos.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Edible Cups Multi-Finish Showcase -->
+    <section class="section white" id="showcase">
+      <div class="wrap split-showcase">
+        <div class="showcase-media reveal">
+          <div class="showcase-stage">
+            <img id="edibleStageImg" src="assets/edible-cups-1.jpeg" alt="Spiral-ribbed edible cups on wooden counter">
+            <div class="showcase-badge" id="edibleStageBadge">Real Product Photo · Spiral-Ribbed</div>
+          </div>
+          <div class="showcase-thumbs" role="tablist" aria-label="Edible cup textures">
+            <button type="button" class="sc-thumb active" data-sc="0">
+              <img src="assets/edible-cups-1.jpeg" alt="Spiral-ribbed edible cups">
+              <span>Spiral-Ribbed</span>
+            </button>
+            <button type="button" class="sc-thumb" data-sc="1">
+              <img src="assets/edible-cups-2.jpeg" alt="Smooth matte edible cups">
+              <span>Smooth Matte</span>
+            </button>
+            <button type="button" class="sc-thumb" data-sc="2">
+              <img src="assets/edible-cups-3.jpeg" alt="Waffle textured edible cups">
+              <span>Waffle Trio</span>
+            </button>
+            <button type="button" class="sc-thumb" data-sc="3">
+              <img src="assets/stacked-cups.jpeg" alt="Nested stack of waffle edible cups">
+              <span>Stackable Bulk</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-copy reveal">
+          <span class="kicker">Flagship Product Spotlight</span>
+          <h2>Give customers something worth remembering.</h2>
+          <p id="edibleStageDesc">
+            Our spiral-ribbed edible cups pair crisp texture with sturdy pouring geometry—ideal for hot masala chai, espresso, filter coffee, and dessert tastings. Customers enjoy the beverage and the cup too, subject to ingredient &amp; specification confirmation.
+          </p>
+
+          <div class="spec-pills" id="edibleSpecPills">
+            <span>✓ Hot &amp; chilled pours</span>
+            <span>✓ Stackable storage</span>
+            <span>✓ Multiple moulds &amp; textures</span>
+            <span>✓ Sample packs available</span>
+          </div>
+
+          <div class="audience-grid">
+            <span>Cafés &amp; coffee bars</span>
+            <span>Restaurants &amp; hotels</span>
+            <span>Caterers &amp; events</span>
+            <span>Retail &amp; gifting</span>
+            <span>Food delivery brands</span>
+            <span>Startups &amp; offices</span>
+          </div>
+
+          <div class="showcase-cta-row">
+            <button type="button" class="btn btn-primary" id="edibleAddQuoteBtn">+ Add Edible Cups to Quote</button>
+            <a class="btn btn-soft" href="#contact" data-product="Edible Tea & Coffee Cup">Request Sample Pack →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIQUE FEATURE: Interactive Eco-Impact & Plastic-Savings Calculator -->
+    <section class="section impact-section" id="impact">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Interactive Planning Tool</span>
+          <h2>Calculate your disposable replacement impact.</h2>
+          <p>Adjust your daily serving volume to see how many conventional single-use items your business could replace every month and year—then send that exact volume into your quote request.</p>
+        </div>
+
+        <div class="impact-card reveal">
+          <div class="impact-controls">
+            <div class="preset-row">
+              <span class="control-label">Quick Business Presets:</span>
+              <div class="preset-chips">
+                <button type="button" class="preset-chip active" data-daily="120" data-days="26">☕ Boutique Café (120/day)</button>
+                <button type="button" class="preset-chip" data-daily="400" data-days="30">🍽️ Busy Restaurant (400/day)</button>
+                <button type="button" class="preset-chip" data-daily="1200" data-days="20">🎪 Event Caterer (1,200/day)</button>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="dailyVolume">Daily single-use items served</label>
+                <output id="dailyVolumeOut" for="dailyVolume">120 items / day</output>
+              </div>
+              <input type="range" id="dailyVolume" min="20" max="2000" step="10" value="120">
+              <div class="slider-scale"><span>20</span><span>500</span><span>1,000</span><span>2,000</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="monthlyDays">Operating days per month</label>
+                <output id="monthlyDaysOut" for="monthlyDays">26 days</output>
+              </div>
+              <input type="range" id="monthlyDays" min="10" max="31" step="1" value="26">
+              <div class="slider-scale"><span>10</span><span>20</span><span>26</span><span>31</span></div>
+            </div>
+
+            <div class="switch-products">
+              <span class="control-label">Select products you want to switch:</span>
+              <div class="check-pills">
+                <label class="check-pill"><input type="checkbox" value="Edible Tea & Coffee Cup" checked> <span>Edible Cups</span></label>
+                <label class="check-pill"><input type="checkbox" value="Biodegradable Plate"> <span>Biodegradable Plates</span></label>
+                <label class="check-pill"><input type="checkbox" value="Biodegradable Packing Bag"> <span>Packing Bags</span></label>
+                <label class="check-pill"><input type="checkbox" value="Cold-Activated Aluminium Cup"> <span>Aluminium Cups</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-results">
+            <div class="impact-stat-main">
+              <span class="stat-kicker">Estimated items replaced per year</span>
+              <div class="stat-big" id="yearlyItemsStat">37,440</div>
+              <span class="stat-sub">conventional single-use items shifted at your outlet</span>
+            </div>
+
+            <div class="impact-substats">
+              <div class="substat">
+                <strong id="monthlyItemsStat">3,120</strong>
+                <span>Items / month</span>
+              </div>
+              <div class="substat">
+                <strong id="packEstStat">~63</strong>
+                <span>Suggested cartons/yr*</span>
+              </div>
+            </div>
+
+            <div class="impact-meter">
+              <div class="meter-label">
+                <span>Conventional Plastic Reduction Potential</span>
+                <strong id="impactTierLabel">High Impact Partner</strong>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="impactMeterFill" style="width: 48%"></div></div>
+            </div>
+
+            <p class="impact-disclaimer">*Counts are calculated directly from your entered daily volume × operating days (carton estimate assumes ~600 units/carton). Confirm exact pack sizes, materials, and disposal specs during quotation.</p>
+
+            <button type="button" class="btn btn-lime full-w" id="applyImpactToQuoteBtn">
+              Use This Volume in Gmail Quote Form →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIQUE FEATURE: Interactive Website Design Studio & Device Previewer -->
+    <section class="section white" id="web">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Digital Growth Studio</span>
+          <h2>Need a website for your café or business?</h2>
+          <p>Switch between our live café website experiences and preview how they adapt seamlessly from desktop widescreens to mobile phones.</p>
+        </div>
+
+        <div class="web-studio reveal">
+          <div class="web-studio-bar">
+            <div class="site-tabs" role="tablist" aria-label="Sample websites">
+              <button type="button" class="site-tab active" data-site="gather" role="tab" aria-selected="true">
+                <span>☕ Gather &amp; Grain</span>
+                <small>Artisanal Café</small>
+              </button>
+              <button type="button" class="site-tab" data-site="mocha" role="tab" aria-selected="false">
+                <span>🥐 Mocha House</span>
+                <small>Coffee &amp; Roastery</small>
+              </button>
+            </div>
+
+            <div class="device-toggle" role="group" aria-label="Preview screen size">
+              <button type="button" class="device-btn active" data-device="desktop">🖥️ Desktop</button>
+              <button type="button" class="device-btn" data-device="tablet">📱 Tablet</button>
+              <button type="button" class="device-btn" data-device="mobile">📲 Mobile</button>
+            </div>
+          </div>
+
+          <div class="studio-stage">
+            <div class="device-frame desktop" id="deviceFrame">
+              <div class="browser-chrome">
+                <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="chrome-url" id="previewUrlDisplay">https://cafe-eosin-two.vercel.app/</div>
+                <a href="https://cafe-eosin-two.vercel.app/" target="_blank" rel="noopener" class="chrome-open" id="previewOpenLink">Open Live ↗</a>
+              </div>
+              <div class="frame-viewport">
+                <iframe id="webPreviewIframe" src="https://cafe-eosin-two.vercel.app/" title="Sample Café Website Live Preview" loading="lazy"></iframe>
+                <div class="iframe-fallback" id="iframeFallback" hidden>
+                  <img src="assets/website-design.jpg" alt="Website design preview">
+                  <div class="fallback-card">
+                    <strong id="fallbackTitle">Gather &amp; Grain — Café Website</strong>
+                    <p id="fallbackDesc">Interactive café website with menu discovery, story gallery, and booking calls-to-action.</p>
+                    <a href="https://cafe-eosin-two.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary" id="fallbackOpenBtn">Launch Live Demo ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="studio-details">
+              <div class="studio-info-card">
+                <span class="tag" id="studioSiteTag">CAFÉ EXPERIENCE #1</span>
+                <h3 id="studioSiteTitle">Gather &amp; Grain — Café Website</h3>
+                <p id="studioSiteDesc">A warm, responsive café website featuring menu discovery, visual photo gallery, story sections, location map hooks, and direct table/order enquiry calls-to-action.</p>
+                <ul class="studio-features" id="studioSiteFeatures">
+                  <li>✓ Mobile-first responsive layout</li>
+                  <li>✓ Interactive menu &amp; gallery showcase</li>
+                  <li>✓ Direct WhatsApp &amp; Gmail enquiry forms</li>
+                  <li>✓ Fast static deployment &amp; clean branding</li>
+                </ul>
+                <div class="studio-actions">
+                  <a href="https://cafe-eosin-two.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary" id="studioLiveBtn">Visit Live Sample ↗</a>
+                  <button type="button" class="btn btn-soft" id="requestWebBtn">Request Similar Website</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process & FAQ Section -->
+    <section class="section" id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">How We Work</span>
+          <h2>From first sample to reliable supply.</h2>
+          <p>Simple, transparent steps to evaluate products, confirm customisation, and get started.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step reveal">
+            <span class="step-num">01</span>
+            <h3>Share Requirement</h3>
+            <p>Send your product interest, estimated quantities, or website goal directly to our Gmail or WhatsApp.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="step-num">02</span>
+            <h3>Specs &amp; Samples</h3>
+            <p>We share available sizes, material details, custom print options, and sample availability for testing.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="step-num">03</span>
+            <h3>Confirm Quotation</h3>
+            <p>Finalise unit pricing, MOQ, branding artwork, and dispatch timeline with full clarity.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="step-num">04</span>
+            <h3>Dispatch &amp; Support</h3>
+            <p>Receive your order or launch your website with ongoing personal support from Shivam Kumar.</p>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="faq-wrap" id="faq">
+          <div class="section-head reveal" style="margin-top: 72px;">
+            <span class="kicker">Questions &amp; Answers</span>
+            <h2>Frequently asked by cafés &amp; buyers.</h2>
+          </div>
+
+          <div class="faq-list reveal" id="faqList">
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Can I order sample packs before placing a bulk order?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a">
+                <p>Yes! Use the enquiry form or Quote Basket to request a sample evaluation. Let us know which products (e.g., Edible Tea &amp; Coffee Cups, Biodegradable Plates, or Packing Bags) and your city, and we will reply to your email or WhatsApp with sample availability and courier details.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Do you offer custom logo branding or printing?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a">
+                <p>Customisation options are available depending on the product and order quantity—particularly for Biodegradable Packing Bags, Cold-Activated Aluminium Cups, and Café Websites. Share your logo/quantity requirement in the message box so we can confirm MOQ and print feasibility.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>What should I know about Edible Cups &amp; Steel Ice Cubes before serving?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a">
+                <p>During quotation, we provide complete product specifications, ingredient/allergen details for edible cups, storage shelf-life guidance, and material-grade &amp; care instructions for stainless steel reusable ice cubes so you can verify suitability for your menu.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>How do your contact messages reach you?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-a">
+                <p>Every enquiry submitted through the contact form is dispatched straight to Shivam Kumar's Gmail (<strong>shivamsharmakr04@gmail.com</strong>), with your reply email, phone number, selected products, and quantities neatly formatted. You also get instant one-tap WhatsApp backup if you prefer chat.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlight CTA Banner -->
+    <section class="section white" style="padding-top: 24px;">
+      <div class="wrap">
+        <div class="cta-banner reveal">
+          <div>
+            <span class="eyebrow">Ready to collaborate</span>
+            <h2>Ready to explore a better solution?</h2>
+            <p>Ask for product details, sample availability, bulk pricing, or a custom café website proposal.<br>Every message goes directly to our Gmail inbox.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-lime btn-lg" href="#contact">Send Gmail Enquiry ↗</a>
+            <button type="button" class="btn btn-glass btn-lg" id="openCardModalBtn">View Business Card 🪪</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Direct Gmail Enquiry Section -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Direct Gmail &amp; WhatsApp Desk</span>
+          <h2>Tell us about your requirement.</h2>
+          <p>Submit the form below and your enquiry goes straight to <strong>shivamsharmakr04@gmail.com</strong> so we can reply quickly with specs, sample info, and pricing.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Proprietor Digital Business Card -->
+          <aside class="contact-card reveal">
+            <div class="contact-card-top">
+              <div class="brand" style="color:white">
+                <span class="brand-mark" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="48" height="48" rx="14" fill="#147a45"/>
+                    <path d="M27 14C20.5 14 15.5 18.8 15.5 24.5C15.5 30.2 20.5 34.5 26.8 34.5C31.8 34.5 35.4 31.6 36.2 26.8H26.5V23.2H39.8V25.2C39.8 33.1 34.3 38.4 26.7 38.4C18.2 38.4 11.4 32.3 11.4 24.5C11.4 16.7 18.2 10.6 26.8 10.6C30.4 10.6 33.6 11.7 36.1 13.7L33.4 16.7C31.6 15.1 29.5 14 27 14Z" fill="white"/>
+                    <path d="M9 17.5C13.8 17.5 17.2 20.2 17.8 24.4C13.5 24.7 10.1 22.1 9 17.5Z" fill="#b7e34a"/>
+                  </svg>
+                </span>
+                <span class="brand-text">
+                  <strong style="color:white">GreenTech</strong>
+                  <small style="color:#c2ec83">TECHNOLOGIES &amp; SERVICE</small>
+                </span>
+              </div>
+              <button type="button" class="card-preview-pill" id="previewCardImgBtn">🪪 Card Preview</button>
+            </div>
+
+            <div class="proprietor-head">
+              <h3>Shivam Kumar</h3>
+              <p>Founder &amp; Proprietor · GreenTech Technologies and Service</p>
+            </div>
+
+            <div class="contact-lines">
+              <div class="contact-line">
+                <b>Call / WhatsApp</b>
+                <div class="line-row">
+                  <a href="tel:+919771050501">+91 97710 50501</a>
+                  <button type="button" class="copy-chip" data-copy="+919771050501">Copy</button>
+                </div>
+              </div>
+              <div class="contact-line">
+                <b>Gmail Inbox (All enquiries arrive here)</b>
+                <div class="line-row">
+                  <a href="mailto:shivamsharmakr04@gmail.com">shivamsharmakr04@gmail.com</a>
+                  <button type="button" class="copy-chip" data-copy="shivamsharmakr04@gmail.com">Copy</button>
+                </div>
+              </div>
+              <div class="contact-line">
+                <b>Location</b>
+                <span>Dehradun, Uttarakhand 248197, India</span>
+              </div>
+              <div class="contact-line">
+                <b>Live Website Samples</b>
+                <div class="sample-links-row">
+                  <a href="https://cafe-eosin-two.vercel.app/" target="_blank" rel="noopener">Gather &amp; Grain ↗</a>
+                  <span>·</span>
+                  <a href="https://coffee-six-gules.vercel.app/" target="_blank" rel="noopener">Mocha House ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-utilities">
+              <button type="button" class="btn btn-glass full-w" id="downloadVcardBtn">⬇ Save Contact Card (.vcf)</button>
+            </div>
+          </aside>
+
+          <!-- Interactive Gmail Enquiry Form -->
+          <div class="form-shell reveal">
+            <form class="enquiry-form" id="enquiryForm" novalidate>
+              <div class="form-header">
+                <div>
+                  <h3>Send Enquiry Directly to Gmail</h3>
+                  <p>Messages are delivered to <code>shivamsharmakr04@gmail.com</code></p>
+                </div>
+                <span class="gmail-badge">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  Gmail Ready
+                </span>
+              </div>
+
+              <!-- Selected Quote Basket Preview inside Form -->
+              <div class="form-basket-summary" id="formBasketSummary" hidden>
+                <div class="fbs-head">
+                  <strong>🧺 Items from your Quote Basket (<span id="fbsCount">0</span>)</strong>
+                  <button type="button" class="text-btn" id="editBasketFromForm">Edit Basket</button>
+                </div>
+                <div class="fbs-chips" id="fbsChips"></div>
+              </div>
+
+              <div class="fields-grid">
+                <div class="field">
+                  <label for="name">Your Name <span class="req">*</span></label>
+                  <input id="name" name="name" type="text" required autocomplete="name" placeholder="e.g. Aarav Sharma">
+                  <span class="field-err" id="err-name"></span>
+                </div>
+
+                <div class="field">
+                  <label for="email">Your Email (for Gmail reply) <span class="req">*</span></label>
+                  <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@business.com">
+                  <span class="field-err" id="err-email"></span>
+                </div>
+
+                <div class="field">
+                  <label for="phone">Phone / WhatsApp Number <span class="req">*</span></label>
+                  <input id="phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX">
+                  <span class="field-err" id="err-phone"></span>
+                </div>
+
+                <div class="field">
+                  <label for="business">Business / Café Name</label>
+                  <input id="business" name="business" type="text" autocomplete="organization" placeholder="Café / restaurant / company">
+                </div>
+
+                <div class="field">
+                  <label for="interest">Primary Product / Service <span class="req">*</span></label>
+                  <select id="interest" name="interest" required>
+                    <option value="">Select a product or service</option>
+                    <option value="Edible Tea & Coffee Cup">Edible Tea &amp; Coffee Cups</option>
+                    <option value="Cold-Activated Aluminium Cup">Cold-Activated Aluminium Cup</option>
+                    <option value="Biodegradable Plate">Biodegradable Plates</option>
+                    <option value="Biodegradable Packing Bag">Biodegradable Packing Bags</option>
+                    <option value="Website Design & Development">Website Design &amp; Development</option>
+                    <option value="Stainless Steel Reusable Ice Cube">Stainless Steel Reusable Ice Cubes</option>
+                    <option value="Multiple products">Multiple products / Quote Basket</option>
+                  </select>
+                  <span class="field-err" id="err-interest"></span>
+                </div>
+
+                <div class="field">
+                  <label for="quantity">Estimated Quantity / Project Scope</label>
+                  <input id="quantity" name="quantity" type="text" placeholder="e.g. 1,000 cups / café website">
+                </div>
+
+                <div class="field full">
+                  <label for="replyChannel">Preferred Follow-up Method</label>
+                  <div class="radio-pills" role="radiogroup" aria-label="Preferred follow-up method">
+                    <label class="radio-pill"><input type="radio" name="replyChannel" value="Gmail / Email" checked> <span>✉️ Gmail / Email</span></label>
+                    <label class="radio-pill"><input type="radio" name="replyChannel" value="WhatsApp"> <span>💬 WhatsApp</span></label>
+                    <label class="radio-pill"><input type="radio" name="replyChannel" value="Phone Call"> <span>📞 Phone Call</span></label>
+                  </div>
+                </div>
+
+                <div class="field full">
+                  <label for="message">Message &amp; Customisation Details <span class="req">*</span></label>
+                  <textarea id="message" name="message" required placeholder="Tell us your preferred sizes, material questions, delivery city, sample request, or website requirements..."></textarea>
+                  <span class="field-err" id="err-message"></span>
+                </div>
+              </div>
+
+              <div class="dual-send-opt">
+                <label class="dual-check">
+                  <input type="checkbox" id="alsoOpenWhatsapp" checked>
+                  <span>Also open <strong>WhatsApp (+91 97710 50501)</strong> immediately with this enquiry</span>
+                </label>
+              </div>
+
+              <div class="form-submit-row">
+                <button class="btn btn-primary btn-lg submit-main-btn" type="submit" id="submitGmailBtn">
+                  <span class="btn-label">Send to Email &amp; WhatsApp ↗</span>
+                  <span class="btn-spinner" hidden aria-hidden="true"></span>
+                </button>
+                <button class="btn btn-soft btn-lg" type="button" id="sendWhatsappAltBtn">
+                  WhatsApp Only ↗
+                </button>
+              </div>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+            </form>
+
+            <!-- Hidden HTML relay fallback for file:// or first-time FormSubmit activation -->
+            <iframe name="gtEmailRelayFrame" id="gtEmailRelayFrame" hidden title="Email relay"></iframe>
+            <form id="gtHiddenEmailForm" action="https://formsubmit.co/shivamsharmakr04@gmail.com" method="POST" target="gtEmailRelayFrame" hidden></form>
+
+            <!-- Post-Submit Confirmation Card -->
+            <div class="submit-success-card" id="submitSuccessCard" hidden>
+              <div class="success-icon" aria-hidden="true">✓</div>
+              <h3>Enquiry Submitted!</h3>
+              <p id="successMsgText">Your enquiry has been sent to <strong>shivamsharmakr04@gmail.com</strong>.</p>
+              <div class="delivery-pills" id="deliveryPills">
+                <span class="dpill" id="emailDeliveryPill">✉️ Email: Sent to Gmail</span>
+                <span class="dpill" id="waDeliveryPill">💬 WhatsApp: Opened</span>
+              </div>
+              <div class="success-ref">Reference ID: <strong id="successRefId">GT-0000</strong></div>
+              <div class="success-actions">
+                <a href="#" target="_blank" rel="noopener" class="btn btn-soft" id="openGmailComposeAfter">Open in Gmail Web ↗</a>
+                <button type="button" class="btn btn-soft" id="alsoWhatsappAfter">Open WhatsApp Again ↗</button>
+                <button type="button" class="btn btn-primary" id="newEnquiryBtn">Send Another Message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <b>GreenTech Technologies and Service</b>
+        <small>Innovate · Connect · Grow — Dehradun, Uttarakhand, India</small>
+      </div>
+      <div class="footer-links">
+        <a href="#products">Products</a>
+        <a href="#showcase">Edible Cups</a>
+        <a href="#impact">Impact Calculator</a>
+        <a href="#web">Web Design</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-copy">
+        <span>© <span id="currentYear">2026</span> GreenTech Technologies and Service.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-bottom-bar" id="mobileBottomBar">
+    <button type="button" class="mb-basket" id="mobileBasketBtn">
+      🧺 Basket (<span id="mobileBasketCount">0</span>)
+    </button>
+    <a class="btn btn-lime mb-quote" href="#contact">Send Gmail Enquiry ↗</a>
+  </div>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close product details">✕</button>
+    <div class="modal-body" id="modalBody">
+      <div class="modal-gallery">
+        <div class="modal-main-img">
+          <img id="modalMainImg" src="" alt="">
+        </div>
+        <div class="modal-thumbs" id="modalThumbs"></div>
+      </div>
+      <div class="modal-info">
+        <span class="tag" id="modalTag"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+
+        <div class="modal-highlights" id="modalHighlights"></div>
+
+        <div class="modal-options">
+          <label for="modalVariant">Preferred Finish / Option</label>
+          <select id="modalVariant"></select>
+        </div>
+
+        <div class="modal-qty-row">
+          <span>Quick Quantity Preset:</span>
+          <div class="qty-chips" id="modalQtyChips">
+            <button type="button" class="qty-chip" data-qty="Sample Pack">Sample</button>
+            <button type="button" class="qty-chip active" data-qty="500 units">500</button>
+            <button type="button" class="qty-chip" data-qty="1,000 units">1,000</button>
+            <button type="button" class="qty-chip" data-qty="5,000+ units">5,000+</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="modalAddBasketBtn">+ Add to Quote Basket</button>
+          <button type="button" class="btn btn-lime" id="modalDirectQuoteBtn">Enquire via Gmail →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Business Card Modal -->
+  <div class="modal modal-card-preview" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle" hidden>
+    <button type="button" class="modal-close" id="closeCardModalBtn" aria-label="Close business card">✕</button>
+    <div class="card-modal-inner">
+      <h3 id="cardModalTitle">GreenTech Official Business Card</h3>
+      <p>Save or share Shivam Kumar's contact card</p>
+      <img src="assets/greentech-business-card.png" alt="GreenTech Technologies and Services Business Card - Shivam Kumar">
+      <div class="card-modal-actions">
+        <button type="button" class="btn btn-primary" id="modalDownloadVcardBtn">⬇ Download Contact (.vcf)</button>
+        <a href="mailto:shivamsharmakr04@gmail.com" class="btn btn-soft">Email shivamsharmakr04@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote Basket Slide-Over Drawer -->
+  <aside class="basket-drawer" id="basketDrawer" role="dialog" aria-modal="true" aria-labelledby="basketTitle" hidden>
+    <div class="basket-head">
+      <div>
+        <h3 id="basketTitle">Your Quote Basket</h3>
+        <small>Add products &amp; send one combined Gmail enquiry</small>
+      </div>
+      <button type="button" class="icon-close" id="closeBasketBtn" aria-label="Close quote basket">✕</button>
+    </div>
+    <div class="basket-items" id="basketItemsContainer"></div>
+    <div class="basket-foot">
+      <button type="button" class="btn btn-primary full-w" id="proceedToGmailBtn">Send Basket to Gmail Form →</button>
+      <button type="button" class="btn btn-soft full-w" id="clearBasketBtn">Clear Basket</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
