@@ -2504,9 +2504,20 @@ input[type="range"]::-webkit-slider-thumb:hover {
   border-radius: 50%;
   border: 1px solid var(--line);
   background: var(--paper);
+  color: var(--deep);
+  display: grid;
+  place-items: center;
+  padding: 0;
   cursor: pointer;
   z-index: 2;
   font-size: 15px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.modal-close:hover,
+.icon-close:hover {
+  background: var(--mint);
+  border-color: var(--green);
 }
 
 .modal-body {

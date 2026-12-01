@@ -261,6 +261,17 @@
 
     // IntersectionObserver for smooth scroll-reveal
     const revealEls = $$('.reveal');
+    const revealVisibleInViewport = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach((el) => {
+        if (el.classList.contains('visible')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 40) {
+          el.classList.add('visible');
+        }
+      });
+    };
+
     if ('IntersectionObserver' in window) {
       const revealObs = new IntersectionObserver(
         (entries) => {
@@ -271,9 +282,12 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0.02, rootMargin: '0px 0px -10px 0px' }
       );
       revealEls.forEach((el) => revealObs.observe(el));
+      window.addEventListener('hashchange', () => setTimeout(revealVisibleInViewport, 80));
+      window.addEventListener('scroll', revealVisibleInViewport, { passive: true });
+      revealVisibleInViewport();
     } else {
       revealEls.forEach((el) => el.classList.add('visible'));
     }
@@ -363,11 +377,13 @@
 
     if (!imgEl || !thumbBtns.length) return;
 
+    let slideSwapTimer = null;
     const setHeroSlide = (idx) => {
       heroSlideIdx = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
       const slide = HERO_SLIDES[heroSlideIdx];
+      clearTimeout(slideSwapTimer);
       imgEl.style.opacity = '0.35';
-      setTimeout(() => {
+      slideSwapTimer = setTimeout(() => {
         imgEl.src = slide.img;
         imgEl.alt = slide.title;
         imgEl.style.opacity = '1';
@@ -550,12 +566,37 @@
   /* ------------------------------------------------------------------------
      7. Quick-View Modal & Business Card Modal
      ------------------------------------------------------------------------ */
+  const hideTimers = new WeakMap();
+
+  function cancelPendingHide(el) {
+    if (!el) return;
+    const t = hideTimers.get(el);
+    if (t) {
+      clearTimeout(t);
+      hideTimers.delete(el);
+    }
+  }
+
+  function scheduleHide(el, delayMs, guardClass) {
+    if (!el) return;
+    cancelPendingHide(el);
+    const t = setTimeout(() => {
+      hideTimers.delete(el);
+      if (!guardClass || !el.classList.contains(guardClass)) {
+        el.hidden = true;
+      }
+    }, delayMs);
+    hideTimers.set(el, t);
+  }
+
   function openProductModal(productId) {
     const product = PRODUCTS.find((p) => p.id === productId);
     if (!product) return;
     activeModalProduct = product;
 
     const modal = $('#productModal');
+    const cardModal = $('#cardModal');
+    const basketDrawer = $('#basketDrawer');
     const backdrop = $('#modalBackdrop');
     const mainImg = $('#modalMainImg');
     const thumbsEl = $('#modalThumbs');
@@ -566,6 +607,18 @@
     const varSelect = $('#modalVariant');
 
     if (!modal || !backdrop) return;
+
+    [cardModal, basketDrawer].forEach((other) => {
+      if (other && !other.hidden) {
+        other.classList.remove('open');
+        scheduleHide(other, 240, 'open');
+      }
+    });
+
+    selectedModalQty = '500 units';
+    $$('#modalQtyChips .qty-chip').forEach((c) => {
+      c.classList.toggle('active', c.dataset.qty === selectedModalQty);
+    });
 
     mainImg.src = product.images[0];
     mainImg.alt = product.name;
@@ -586,6 +639,8 @@
             .join('')
         : '';
 
+    cancelPendingHide(backdrop);
+    cancelPendingHide(modal);
     backdrop.hidden = false;
     modal.hidden = false;
     requestAnimationFrame(() => {
@@ -604,16 +659,16 @@
     [modal, cardModal].forEach((m) => {
       if (m && !m.hidden) {
         m.classList.remove('open');
-        setTimeout(() => { m.hidden = true; }, 240);
+        scheduleHide(m, 240, 'open');
       }
     });
-    if (basketDrawer && basketDrawer.classList.contains('open')) {
+    if (basketDrawer && (basketDrawer.classList.contains('open') || !basketDrawer.hidden)) {
       basketDrawer.classList.remove('open');
-      setTimeout(() => { basketDrawer.hidden = true; }, 300);
+      scheduleHide(basketDrawer, 300, 'open');
     }
-    if (backdrop) {
+    if (backdrop && !backdrop.hidden) {
       backdrop.classList.remove('open');
-      setTimeout(() => { backdrop.hidden = true; }, 260);
+      scheduleHide(backdrop, 260, 'open');
     }
     document.body.style.overflow = '';
   }
@@ -650,7 +705,10 @@
       const variant = $('#modalVariant')?.value || activeModalProduct.variants[0];
       preselectInterest(activeModalProduct.selectValue);
       const qtyInput = $('#quantity');
-      if (qtyInput && !qtyInput.value) qtyInput.value = `${selectedModalQty} (${variant})`;
+      if (qtyInput && (!qtyInput.value.trim() || qtyInput.dataset.autofilled === 'true')) {
+        qtyInput.value = `${selectedModalQty} (${variant})`;
+        qtyInput.dataset.autofilled = 'true';
+      }
       closeAllModals();
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
     });
@@ -659,6 +717,8 @@
       const cardModal = $('#cardModal');
       const backdrop = $('#modalBackdrop');
       if (!cardModal || !backdrop) return;
+      cancelPendingHide(backdrop);
+      cancelPendingHide(cardModal);
       backdrop.hidden = false;
       cardModal.hidden = false;
       requestAnimationFrame(() => {
@@ -774,6 +834,8 @@
     const drawer = $('#basketDrawer');
     const backdrop = $('#modalBackdrop');
     if (!drawer || !backdrop) return;
+    cancelPendingHide(backdrop);
+    cancelPendingHide(drawer);
     backdrop.hidden = false;
     drawer.hidden = false;
     requestAnimationFrame(() => {
@@ -808,6 +870,8 @@
         preselectInterest(basket[0].selectValue);
       } else if (basket.length > 1) {
         preselectInterest('Multiple products');
+      } else {
+        showToast('Basket is empty — choose a product in the form below');
       }
       closeAllModals();
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
@@ -830,14 +894,16 @@
 
     if (!stageImg || !thumbs.length) return;
 
+    let edibleSwapTimer = null;
     thumbs.forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.sc);
         const data = EDIBLE_STAGES[idx];
         if (!data) return;
 
+        clearTimeout(edibleSwapTimer);
         stageImg.style.opacity = '0.35';
-        setTimeout(() => {
+        edibleSwapTimer = setTimeout(() => {
           stageImg.src = data.img;
           stageImg.style.opacity = '1';
         }, 120);
@@ -927,12 +993,19 @@
       else preselectInterest('Multiple products');
 
       const qtyField = $('#quantity');
-      if (qtyField) qtyField.value = `~${monthly.toLocaleString('en-IN')} items / month (${daily}/day)`;
+      if (qtyField) {
+        qtyField.value = `~${monthly.toLocaleString('en-IN')} items / month (${daily}/day)`;
+        qtyField.dataset.autofilled = 'true';
+      }
 
       const msgField = $('#message');
-      if (msgField && !msgField.value.trim()) {
+      if (msgField && (!msgField.value.trim() || msgField.dataset.autofilled === 'true')) {
         const list = checked.length ? checked.join(', ') : 'Sustainable serveware';
         msgField.value = `Looking to replace approx. ${monthly.toLocaleString('en-IN')} single-use items/month (${daily}/day × ${days} days). Interested in: ${list}. Please share specs, samples, and bulk quotation.`;
+        msgField.dataset.autofilled = 'true';
+        msgField.classList.remove('invalid');
+        const msgErr = $('#err-message');
+        if (msgErr) msgErr.textContent = '';
       }
 
       showToast('Impact estimate applied to Gmail quote form');
@@ -969,8 +1042,9 @@
       const site = WEB_SAMPLES[key];
       if (!site) return;
 
-      if (fallback) fallback.hidden = true;
-      iframe.src = site.url;
+      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      if (fallback) fallback.hidden = !offline;
+      if (!offline) iframe.src = site.url;
       if (urlDisplay) urlDisplay.textContent = site.url;
       if (openLink) openLink.href = site.url;
       if (studioTag) studioTag.textContent = site.tag;
@@ -988,6 +1062,18 @@
     iframe.addEventListener('error', () => {
       if (fallback) fallback.hidden = false;
     });
+
+    window.addEventListener('offline', () => {
+      if (fallback) fallback.hidden = false;
+    });
+    window.addEventListener('online', () => {
+      if (fallback) fallback.hidden = true;
+      loadSite(activeSiteKey);
+    });
+
+    if (typeof navigator !== 'undefined' && navigator.onLine === false && fallback) {
+      fallback.hidden = false;
+    }
 
     siteTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -1014,6 +1100,10 @@
       const msg = $('#message');
       if (msg && site) {
         msg.value = `Interested in a custom website similar to "${site.title}" (${site.url}) for my business. Please share timeline and pricing details.`;
+        msg.dataset.autofilled = 'true';
+        msg.classList.remove('invalid');
+        const msgErr = $('#err-message');
+        if (msgErr) msgErr.textContent = '';
       }
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
     });
@@ -1101,7 +1191,12 @@
     const select = $('#interest');
     if (!select) return;
     const match = Array.from(select.options).find((o) => o.value === value || o.textContent === value);
-    if (match) select.value = match.value;
+    if (match) {
+      select.value = match.value;
+      select.classList.remove('invalid');
+      const err = $('#err-interest');
+      if (err) err.textContent = '';
+    }
   }
 
   function buildFormattedSummary(data) {
@@ -1283,13 +1378,21 @@
     alsoWaCheckbox?.addEventListener('change', syncSubmitBtnText);
     syncSubmitBtnText();
 
-    // Clear invalid highlight on typing
+    // Clear invalid highlight on typing/selection and mark manual edits
     ['name', 'email', 'phone', 'interest', 'message'].forEach((id) => {
-      $(`#${id}`)?.addEventListener('input', () => {
-        $(`#${id}`)?.classList.remove('invalid');
+      const el = $(`#${id}`);
+      if (!el) return;
+      const clearFieldState = () => {
+        el.classList.remove('invalid');
         const err = $(`#err-${id}`);
         if (err) err.textContent = '';
-      });
+        if (id === 'message') delete el.dataset.autofilled;
+      };
+      el.addEventListener('input', clearFieldState);
+      if (el.tagName === 'SELECT') el.addEventListener('change', clearFieldState);
+    });
+    $('#quantity')?.addEventListener('input', (e) => {
+      delete e.currentTarget.dataset.autofilled;
     });
 
     form.addEventListener('submit', async (e) => {
@@ -1353,10 +1456,14 @@
       if (btnLabel) btnLabel.textContent = 'Sending to Email...';
       if (btnSpinner) btnSpinner.hidden = false;
 
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const fetchTimer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+
       try {
         const res = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
           method: 'POST',
           keepalive: true,
+          signal: controller?.signal,
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json'
@@ -1387,6 +1494,7 @@
           `WhatsApp was ${waOpened ? 'opened' : 'prepared'}. Network prevented background email confirmation—click "Open Pre-Filled in Gmail" to guarantee instant delivery to ${OWNER_EMAIL}.`
         );
       } finally {
+        if (fetchTimer) clearTimeout(fetchTimer);
         if (submitBtn) submitBtn.disabled = false;
         syncSubmitBtnText();
         if (btnSpinner) btnSpinner.hidden = true;
@@ -1413,6 +1521,13 @@
 
     $('#newEnquiryBtn')?.addEventListener('click', () => {
       form.reset();
+      ['name', 'email', 'phone', 'interest', 'message'].forEach((id) => {
+        $(`#${id}`)?.classList.remove('invalid');
+        const err = $(`#err-${id}`);
+        if (err) err.textContent = '';
+      });
+      if ($('#quantity')) delete $('#quantity').dataset.autofilled;
+      if ($('#message')) delete $('#message').dataset.autofilled;
       if (alsoWaCheckbox) alsoWaCheckbox.checked = true;
       syncSubmitBtnText();
       form.hidden = false;
